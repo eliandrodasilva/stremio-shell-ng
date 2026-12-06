@@ -68,9 +68,14 @@ impl DiscordRpc {
                             continue;
                         };
 
+                        let clean_state = state
+                            .strip_prefix(&format!("{details} - "))
+                            .unwrap_or(&state);
+
                         let mut payload = activity::Activity::new()
                             .activity_type(activity::ActivityType::Watching)
-                            .state(&state)
+                            .status_display_type(activity::StatusDisplayType::Details)
+                            .state(clean_state)
                             .details(&details);
                         payload = payload.assets(
                             activity::Assets::new()
